@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Adventures &mdash; Depart from Grand Central</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="constellation-sky" id="sky"></div>
+
+<header class="hero">
+  <div class="hero-ornament top"></div>
+  <h1 class="brand">Grand Adventures</h1>
+  <p class="tagline">Depart from the celestial ceiling of Grand Central &middot; Arrive somewhere unforgettable</p>
+  <div class="hero-ornament bottom"></div>
+  <div class="scroll-cue">&#9662; explore the lines</div>
+</header>
+
+<main>
+
+  <section class="map-section" id="map-section">
+    <h2 class="section-title">Choose Your Line</h2>
+    <p class="section-sub">Click any station along the rails to begin your daytrip.</p>
+
+    <div class="map-stage">
+      <div class="train-window-overlay" id="trainOverlay">
+        <div class="window-frame">
+          <div class="window-glass"></div>
+          <div class="window-sky"></div>
+          <div class="window-landscape"></div>
+          <div class="window-caption" id="windowCaption">Departing Grand Central&hellip;</div>
+        </div>
+      </div>
+
+      <svg id="rail-map" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of Metro-North lines from Grand Central Terminal">
+        <defs>
+          <radialGradient id="bgGlow" cx="50%" cy="38%" r="65%">
+            <stop offset="0%" stop-color="#1c2a4a"/>
+            <stop offset="60%" stop-color="#0f1830"/>
+            <stop offset="100%" stop-color="#070b16"/>
+          </radialGradient>
+          <filter id="starGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="1.2" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <rect x="0" y="0" width="1000" height="700" fill="url(#bgGlow)"/>
+
+        <!-- constellation lines (decorative, echoing GCT ceiling) -->
+        <g stroke="#cdbb8a" stroke-width="0.6" opacity="0.25">
+          <line x1="120" y1="80" x2="170" y2="120"/>
+          <line x1="170" y1="120" x2="140" y2="170"/>
+          <line x1="820" y1="90" x2="870" y2="140"/>
+          <line x1="870" y1="140" x2="830" y2="190"/>
+          <line x1="500" y1="40" x2="540" y2="80"/>
+        </g>
+        <g fill="#f3e3b0" opacity="0.8">
+          <circle cx="120" cy="80" r="1.6" filter="url(#starGlow)"/>
+          <circle cx="170" cy="120" r="1.2" filter="url(#starGlow)"/>
+          <circle cx="140" cy="170" r="1.4" filter="url(#starGlow)"/>
+          <circle cx="820" cy="90" r="1.6" filter="url(#starGlow)"/>
+          <circle cx="870" cy="140" r="1.2" filter="url(#starGlow)"/>
+          <circle cx="830" cy="190" r="1.4" filter="url(#starGlow)"/>
+          <circle cx="500" cy="40" r="1.6" filter="url(#starGlow)"/>
+          <circle cx="540" cy="80" r="1.2" filter="url(#starGlow)"/>
+        </g>
+
+        <!-- Grand Central hub -->
+        <g id="hub">
+          <circle cx="500" cy="350" r="34" fill="#0f1830" stroke="#d4af6a" stroke-width="2.5"/>
+          <circle cx="500" cy="350" r="22" fill="none" stroke="#d4af6a" stroke-width="1" opacity="0.6"/>
+          <text x="500" y="346" text-anchor="middle" class="hub-label">GRAND</text>
+          <text x="500" y="360" text-anchor="middle" class="hub-label">CENTRAL</text>
+        </g>
+
+        <!-- Lines + stations rendered by JS -->
+        <g id="lines-layer"></g>
+        <g id="stations-layer"></g>
+      </svg>
+    </div>
+
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="ticket-section">
+    <h2 class="section-title">Board Your Train</h2>
+    <p class="section-sub">When the daydream is ready to become a day trip&hellip;</p>
+    <button class="golden-ticket" id="goldenTicket" aria-label="Buy MTA tickets">
+      <svg viewBox="0 0 320 140" class="ticket-svg">
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff3cf"/>
+            <stop offset="45%" stop-color="#e8c468"/>
+            <stop offset="100%" stop-color="#a9802f"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="316" height="136" rx="12" fill="url(#goldGrad)" stroke="#5b4419" stroke-width="2"/>
+        <circle cx="0" cy="70" r="14" fill="#0f1830"/>
+        <circle cx="320" cy="70" r="14" fill="#0f1830"/>
+        <line x1="235" y1="8" x2="235" y2="132" stroke="#5b4419" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="118" y="58" text-anchor="middle" class="ticket-text-main">GRAND ADVENTURES</text>
+        <text x="118" y="84" text-anchor="middle" class="ticket-text-sub">ADMIT ONE &middot; ANY DESTINATION</text>
+        <text x="118" y="106" text-anchor="middle" class="ticket-text-sub">VIA METRO-NORTH</text>
+        <text x="277" y="65" text-anchor="middle" class="ticket-text-vert" transform="rotate(90 277 65)">BUY NOW</text>
+      </svg>
+    </button>
+    <p class="ticket-hint">Tickets purchased through the official MTA / Metro-North site.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>Grand Adventures &middot; A celestial send-off from 42nd Street &middot; Not affiliated with the MTA</p>
+</footer>
+
+<!-- Itinerary Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div class="modal-header">
+      <p class="modal-line" id="modalLine"></p>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-sub" id="modalSub"></p>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
